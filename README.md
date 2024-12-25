@@ -1,5 +1,5 @@
 # MISR IP
-The project seeks to develop a programmable MISR IP integrated into a RISC-V core​ provided by openhw group: https://github.com/openhwgroup/cvfpu
+The project seeks to develop a programmable MISR IP integrated into a RISC-V core​ provided by openhw group: https://github.com/openhwgroup/cve2
 
 
 ### Key features
@@ -9,4 +9,5 @@ The project seeks to develop a programmable MISR IP integrated into a RISC-V cor
 * Create a demonstrator using one or more available STLs (or a modified version)​
 * Fault Simulate the design to show how the MISR facilitates/impacts on the test​
 
-Tools: QuestaSim, VCS/VC-Z01X​
+* The developed IP and integration must be synthesizable
+* Tools: QuestaSim, VCS/VC-Z01X, Design Compiler
