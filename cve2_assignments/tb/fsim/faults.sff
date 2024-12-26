@@ -1,0 +1,3 @@
+FaultGenerate {
+    NA [0,1] { PORT "cve2_system.u_top.u_cve2_core.**" }
+}
