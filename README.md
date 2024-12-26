@@ -11,3 +11,9 @@ The project seeks to develop a programmable MISR IP integrated into a RISC-V cor
 
 * The developed IP and integration must be synthesizable
 * Tools: QuestaSim, VCS/VC-Z01X, Design Compiler
+
+# To do
+* Review Lab assgn vdo and make notes.
+* Check lab7 MISR. 
+* Understand how tools work from labs 4,5,6,7. 
+* Understand build automation.
