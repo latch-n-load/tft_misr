@@ -106,6 +106,18 @@ module cve2_cs_registers #(
 
 import cve2_pkg::*;
 
+  // misr begin Signals for MISR CSRs
+  logic [31:0] misr_ctrl_q, misr_ctrl_d;      // MISR_ctrl current and future data
+  logic [31:0] misr_stat_q, misr_stat_d;  // misr_stat current and future data
+  logic [31:0] misr_sig_q, misr_sig_d;        // MISR_sig current and future data
+  logic misr_ctrl_en, misr_stat_en, misr_sig_en, // enable signals for latching MISR CRS
+  
+  // todo how to implement below signals
+  logic misr_enable;               // Enable MISR
+  logic misr_valid;                // Valid signal for MISR
+  logic [31:0] misr_signature;     // Current MISR signature
+  // misr end
+
   localparam int unsigned RV32BEnabled = (RV32B == RV32BNone) ? 0 : 1;
   localparam int unsigned RV32MEnabled = (RV32M == RV32MNone) ? 0 : 1;
   localparam int unsigned PMPAddrWidth = (PMPGranularity > 0) ? 33 - PMPGranularity : 32;
@@ -265,6 +277,12 @@ import cve2_pkg::*;
     illegal_csr   = 1'b0;
 
     unique case (csr_addr_i)
+      // misr begin If csr_addr_i = MISR CSRs, read current values (Q port)
+      CSR_MISRCTRL: csr_rdata_int = misr_ctrl_q;
+      CSR_MISRSTAT: csr_rdata_int = misr_stat_q;
+      CSR_MISRSIG: csr_rdata_int = misr_sig_q;
+      // misr end
+
       // mvendorid: encoding of manufacturer/provider
       CSR_MVENDORID: csr_rdata_int = CSR_MVENDORID_VALUE;
       // marchid: encoding of base microarchitecture
@@ -483,6 +501,15 @@ import cve2_pkg::*;
 
   // write logic
   always_comb begin
+    // misr begin Disable latch by default and connect all to csr_wdata_int
+    misr_ctrl_en = 1'b0;
+    misr_ctrl_d = csr_wdata_int;
+    misr_stat_en = 1'b0;
+    misr_stat_d = csr_wdata_int;
+    misr_sig_en = 1'b0;
+    misr_sig_d = csr_wdata_int;
+    // misr end
+
     exception_pc = pc_id_i;
 
     priv_lvl_d   = priv_lvl_q;
@@ -520,6 +547,12 @@ import cve2_pkg::*;
 
     if (csr_we_int) begin
       unique case (csr_addr_i)
+        // misr begin If CSR_WE and CSR_ADDR = MISR CSRs, enable latch
+        CSR_MISRCTRL: misr_ctrl_en = 1'b1;
+        CSR_MISRSTAT: misr_stat_en = 1'b1;
+        CSR_MISRSIG: misr_sig_en = 1'b1;
+        // misr end
+
         // mstatus: IE bit
         CSR_MSTATUS: begin
           mstatus_en = 1'b1;
@@ -751,6 +784,49 @@ import cve2_pkg::*;
   ////////////////////////
   // CSR instantiations //
   ////////////////////////
+
+  // misr begin Instantiate CSR for MISR Control
+  cve2_csr #(
+    .Width(32),
+    .ShadowCopy(1'b0),
+    .ResetValue('0)
+  ) u_misr_ctrl_csr (
+    .clk_i(clk_i),
+    .rst_ni(rst_ni),
+    .wr_data_i(misr_ctrl_d),
+    .wr_en_i(misr_ctrl_en),
+    .rd_data_o(misr_ctrl_q),
+    .rd_error_o()
+  );
+
+  // misr begin Instantiate CSR for MISR Status
+  cve2_csr #(
+    .Width(32),
+    .ShadowCopy(1'b0),
+    .ResetValue('0)
+  ) u_misr_stat_csr (
+    .clk_i(clk_i),
+    .rst_ni(rst_ni),
+    .wr_data_i(misr_stat_d),
+    .wr_en_i(misr_stat_en),
+    .rd_data_o(misr_stat_q),
+    .rd_error_o()
+  );
+
+  // misr begin Instantiate CSR for MISR Signature
+  cve2_csr #(
+    .Width(32),
+    .ShadowCopy(1'b0),
+    .ResetValue('0)
+  ) u_misr_sig_csr (
+    .clk_i(clk_i),
+    .rst_ni(rst_ni),
+    .wr_data_i(misr_sig_d),
+    .wr_en_i(misr_sig_en),
+    .rd_data_o(misr_sig_q),
+    .rd_error_o()
+  );
+  // misr end
 
   // MSTATUS
   localparam status_t MSTATUS_RST_VAL = '{mie:  1'b0,
