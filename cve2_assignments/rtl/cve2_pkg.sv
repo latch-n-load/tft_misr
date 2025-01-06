@@ -661,4 +661,3 @@ package cve2_pkg;
   } rvfi_csr_t;
 
 endpackage
-

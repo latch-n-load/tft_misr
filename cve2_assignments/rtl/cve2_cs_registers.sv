@@ -110,12 +110,12 @@ import cve2_pkg::*;
   logic [31:0] misr_ctrl_q, misr_ctrl_d;      // MISR_ctrl current and future data
   logic [31:0] misr_stat_q, misr_stat_d;  // misr_stat current and future data
   logic [31:0] misr_sig_q, misr_sig_d;        // MISR_sig current and future data
-  logic misr_ctrl_en, misr_stat_en, misr_sig_en, // enable signals for latching MISR CRS
+  logic misr_ctrl_en, misr_stat_en, misr_sig_en; // enable signals for latching MISR CRS
   
   // todo how to implement below signals
-  logic misr_enable;               // Enable MISR
-  logic misr_valid;                // Valid signal for MISR
-  logic [31:0] misr_signature;     // Current MISR signature
+  // logic misr_enable;               // Enable MISR
+  // logic misr_valid;                // Valid signal for MISR
+  // logic [31:0] misr_signature;     // Current MISR signature
   // misr end
 
   localparam int unsigned RV32BEnabled = (RV32B == RV32BNone) ? 0 : 1;
