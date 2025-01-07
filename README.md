@@ -56,8 +56,22 @@ Allows description of any kind of fault.
 * Coverage: Allows user to override default equations with user defined equations in the summary section of a standard fault report.
 * FaultGenerate: Encloses all fault definitions. Used to specify to fault campaign compiler how and where to generate faults.
 
+### FaultGenerate
+```
+FaultGenerate <status> <fault-type-list> '{' <fault-classlist> [<loc-filter-list> ]  <location> '}
+```
+*status*: Status assigned to fault when it is created must be an existing vc z01x status.
+*fault-type-list*: Specifies a list of VC Z01X supported fault types.
+*fault-class-list*: Specifies a list of VC Z01X supported fault classes.
+*loc-filter-list*: Specifies properties which must be satisfied in order to place a fault on a location. If not used all properties are considered.
+*location*: Specifies the design locations where fault generation must occur. Supports wildcart entries Syntax: 
+```
+<location> : = <instance-path> | <design-entity>
+```
+** - Indicates that all locations within the instance(s) and all locations within all child instances must be considered for fault generation.
+
 ## To do
-* search -fsim in man for more options
+* 
 * Try to simulate by printing results of moving values to custom CSRs.
 * Review Lab assgn vdo and make notes.
 * Check lab7 MISR.
