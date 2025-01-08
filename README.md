@@ -71,9 +71,9 @@ FaultGenerate <status> <fault-type-list> '{' <fault-classlist> [<loc-filter-list
 ** - Indicates that all locations within the instance(s) and all locations within all child instances must be considered for fault generation.
 
 ## To do
-* 
 * Try to simulate by printing results of moving values to custom CSRs.
 * Review Lab assgn vdo and make notes.
 * Check lab7 MISR.
 * Understand how tools work from labs 4,5,6,7. 
 * Understand build automation.
+* *Remove* test.sv from final commit
