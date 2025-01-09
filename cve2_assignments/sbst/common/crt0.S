@@ -98,5 +98,5 @@ sleep_loop:
   .endr
 
   // reset vector
-  .org 0x80
+  .org 0x100
   jal x0, reset_handler

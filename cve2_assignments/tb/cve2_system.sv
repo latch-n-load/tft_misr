@@ -160,12 +160,6 @@ module cve2_system (
   );
 
 cve2_top #(
-  // parameter int unsigned MHPMCounterNum   = 0,
-  // parameter int unsigned MHPMCounterWidth = 40,
-  // parameter bit          RV32E            = 1'b0,
-  // parameter rv32m_e      RV32M            = RV32MFast,
-  // parameter int unsigned DmHaltAddr       = 32'h1A110800,
-  // parameter int unsigned DmExceptionAddr  = 32'h1A110808
   .MHPMCounterNum  ( 29              ),
   .RV32E           ( RV32E           ),
   .RV32M           ( RV32M           ),
@@ -178,7 +172,7 @@ cve2_top #(
   .test_en_i              ('b0),
   .ram_cfg_i              ('b0),
   .hart_id_i              (32'b0),
-  .boot_addr_i            (32'h00100000),
+  .boot_addr_i            (32'h100100),
   .instr_req_o            (instr_req),
   .instr_gnt_i            (instr_gnt),
   .instr_rvalid_i         (instr_rvalid),
@@ -205,78 +199,9 @@ cve2_top #(
   .core_sleep_o           ()
 );
 
-  // cve2_top_tracing #(
-  //     .SecureIbex      ( SecureIbex      ),
-  //     .ICacheScramble  ( ICacheScramble  ),
-  //     .PMPEnable       ( PMPEnable       ),
-  //     .PMPGranularity  ( PMPGranularity  ),
-  //     .PMPNumRegions   ( PMPNumRegions   ),
-  //     .MHPMCounterNum  ( 29              ),
-  //     .RV32E           ( RV32E           ),
-  //     .RV32M           ( RV32M           ),
-  //     .RV32B           ( RV32B           ),
-  //     .RegFile         ( RegFile         ),
-  //     .ICache          ( ICache          ),
-  //     .ICacheECC       ( ICacheECC       ),
-  //     .DmHaltAddr      ( 32'h00100000    ),
-  //     .DmExceptionAddr ( 32'h00100000    )
-  //   ) u_top (
-  //     .clk_i                  (clk_sys),
-  //     .rst_ni                 (rst_sys_n),
-
-  //     .test_en_i              ('b0),
-  //     .scan_rst_ni            (1'b1),
-  //     .ram_cfg_i              ('b0),
-
-  //     .hart_id_i              (32'b0),
-  //     // First instruction executed is at 0x0 + 0x80
-  //     .boot_addr_i            (32'h00100000),
-
-  //     .instr_req_o            (instr_req),
-  //     .instr_gnt_i            (instr_gnt),
-  //     .instr_rvalid_i         (instr_rvalid),
-  //     .instr_addr_o           (instr_addr),
-  //     .instr_rdata_i          (instr_rdata),
-  //     .instr_rdata_intg_i     ('0),
-  //     .instr_err_i            (instr_err),
-
-  //     .data_req_o             (host_req[CoreD]),
-  //     .data_gnt_i             (host_gnt[CoreD]),
-  //     .data_rvalid_i          (host_rvalid[CoreD]),
-  //     .data_we_o              (host_we[CoreD]),
-  //     .data_be_o              (host_be[CoreD]),
-  //     .data_addr_o            (host_addr[CoreD]),
-  //     .data_wdata_o           (host_wdata[CoreD]),
-  //     .data_wdata_intg_o      (),
-  //     .data_rdata_i           (host_rdata[CoreD]),
-  //     .data_rdata_intg_i      ('0),
-  //     .data_err_i             (host_err[CoreD]),
-
-  //     .irq_software_i         (1'b0),
-  //     .irq_timer_i            (timer_irq),
-  //     .irq_external_i         (1'b0),
-  //     .irq_fast_i             (15'b0),
-  //     .irq_nm_i               (1'b0),
-
-  //     .scramble_key_valid_i   ('0),
-  //     .scramble_key_i         ('0),
-  //     .scramble_nonce_i       ('0),
-  //     .scramble_req_o         (),
-
-  //     .debug_req_i            ('b0),
-  //     .crash_dump_o           (),
-  //     .double_fault_seen_o    (),
-
-  //     .fetch_enable_i         (cve2_pkg::FetchEnableOn),
-  //     .alert_minor_o          (),
-  //     .alert_major_internal_o (),
-  //     .alert_major_bus_o      (),
-  //     .core_sleep_o           ()
-  //   );
-
   // SRAM block for instruction and data storage
   ram_2p #(
-      .Depth(1024*1024/4),
+      .Depth(8192),
       .MemInitFile(SRAMInitFile)
     ) u_ram (
       .clk_i       (clk_sys),
@@ -331,11 +256,5 @@ cve2_top #(
       .timer_err_o    (device_err[Timer]),
       .timer_intr_o   (timer_irq)
     );
-
-  // export "DPI-C" function mhpmcounter_get;
-
-  // function automatic longint unsigned mhpmcounter_get(int index);
-  //   return u_top.u_cve2_top.u_cve2_core.cs_registers_i.mhpmcounter[index];
-  // endfunction
 
 endmodule
