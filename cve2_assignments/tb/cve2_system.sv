@@ -257,4 +257,26 @@ cve2_top #(
       .timer_intr_o   (timer_irq)
     );
 
+    // MISR begin Instantiate misr
+  misr #(
+    .SIGNATURE_WIDTH (32)
+    ) u_misr (
+      .clk_i          (clk_sys), //done
+      .rst_ni         (rst_sys_n), //done
+
+      // Control and status register (CSR) interface
+      .csr_ctrl (csr_ctrl),       
+      .csr_signature (csr_signature),  
+
+      // Bus operation inputs
+      .instr_req (instr_req),  //done    
+      .data_req (host_req),    //done   
+      .host_we (host_we),      //done
+      .instr_addr (instr_addr),   //done    
+      .instr_rdata (instr_rdata),  //done    
+      .host_addr (host_addr),   //done     
+      .host_wdata (host_wdata),    //done    
+      .host_rdata (host_rdata)    //done    
+    );    
+    // misr eng
 endmodule

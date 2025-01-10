@@ -15,6 +15,14 @@ fi
 mkdir run &&\
 cd run &&\
 
+# vcs <compile with vcs> -f <filelist> -kdb <generate verdi KDB database>
+# -fsim=portfaults <enable port fault for design> -fsim=dut:cve2_system.u_top.u_cve2_core <limit fsim to cve2_core>
+# -debug_region=cell+lib, top level cells are considered for automatic strobe placement
+# search -fsim in man for more options
+
+# vc_fcc (fault campaign compiler) - generate fault list
+# vc_fcm (fault campaign manager) -connect <create project called default>
+
 vcs \
     -v ../syn/techlib/NangateOpenCellLibrary.v -f ../tb/cve2_gate.flist ../tb/fsim/strobe.sv \
     -sverilog -full64 -timescale=1ps/1ps -top cve2_system -top strobe \

@@ -27,6 +27,7 @@
 ../rtl/cve2_top.sv
 ../shared/rtl/bus.sv
 ../vendor/lowrisc_ip/ip/prim_generic/rtl/prim_generic_ram_2p.sv
+../rtl/misr.sv
 ../shared/rtl/prim_ram_2p.sv
 ../shared/rtl/ram_1p.sv
 ../shared/rtl/ram_2p.sv

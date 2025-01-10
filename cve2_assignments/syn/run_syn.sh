@@ -1,6 +1,6 @@
 #!/bin/sh
 export TECHLIB=${1}
-export ROOT_PATH=${HOME}/cve2
+export ROOT_PATH=$(dirname ${PWD})
 
 if [ -d run ]; then
     rm -rf run

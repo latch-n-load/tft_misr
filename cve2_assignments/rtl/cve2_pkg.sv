@@ -525,11 +525,11 @@ package cve2_pkg;
     CSR_CPUCTRL        = 12'h7C0,
     CSR_SECURESEED     = 12'h7C1,
     
-    // misr Define MISR CSR Addresses
+    // misr begin Define MISR CSR Addresses
     CSR_MISRCTRL       = 12'h7C3, // MISR Control Register
     CSR_MISRSTAT       = 12'h7C4, // MISR Status Register
     CSR_MISRSIG        = 12'h7C5  // MISR Signature Register (32-bit sign)
-    // misr 
+    // misr end
   } csr_num_e;
 
   // CSR pmp-related offsets
