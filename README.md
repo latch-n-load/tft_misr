@@ -70,6 +70,31 @@ FaultGenerate <status> <fault-type-list> '{' <fault-classlist> [<loc-filter-list
 ```
 ** - Indicates that all locations within the instance(s) and all locations within all child instances must be considered for fault generation.
 
+
+# Implementations
+## CSR Addressing
+Assigned addressed to customer CSRs in **cve2_pkg.sv**
+CSR_MISRCTRL       = 12'h7C3, // MISR Control Register
+CSR_MISRSIG        = 12'h7C4,  // MISR Signature Register (32-bit sign)
+<!-- CSR_MISRSTAT       = 12'h7C5 // MISR Status Register -->
+
+## CSR implementation
+2 / 3 CSR for above addresses implemented in **cve2_cs_registers**: *u_misr_ctrl_csr* and *u_misr_sig_csr*.
+
+## MISR description
+32 bit signature generating based on 5 input data streams - *instr_addr, intr_rdata, data_addr, data_wdata and data_rdata*.
+CSR Write for MISR Operations
+* 32'h00000003 from 12'h7C3 (CSR_MISRCTRL) for signing instruction fetches
+* 32'h00000005 from 12'h7C3 (CSR_MISRCTRL) for signing data writes / store
+* 32'h00000009 from 12'h7C3 (CSR_MISRCTRL) for signing data reads / loads
+* 32'h0 to disable all.
+
+CSR Read for Signature
+* Read to 12'h7C4 done automatically.
+## MISR integration in core
+
+CSR 12'h7C4 can be read to GPR or some place else depending on fsim strobe.
+
 ## To do
 * Try to simulate by printing results of moving values to custom CSRs.
 * Review Lab assgn vdo and make notes.
