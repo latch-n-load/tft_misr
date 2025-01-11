@@ -127,6 +127,11 @@ module cve2_system (
   assign device_err[Ram] = 1'b0;
   assign device_err[SimCtrl] = 1'b0;
 
+  // always @(posedge clk_sys or negedge clk_sys) begin
+  //     $display("Time:%0t|clk_i:%0h|rst_ni:%0h|instr_addr:%0h|instr_rdata:%0h|",$time, clk_sys, rst_sys_n, instr_addr, instr_rdata);
+  //     // csr_sign_o:%0h|instr_req_i:%0h|instr_addr_i:%0h |instr_rdata_i:%0h", csr_ctrl_i, csr_sign_o, instr_req_i, instr_addr_i, instr_rdata_i);
+  // end
+
   bus #(
     .NrDevices    ( NrDevices ),
     .NrHosts      ( NrHosts   ),
@@ -256,27 +261,5 @@ cve2_top #(
       .timer_err_o    (device_err[Timer]),
       .timer_intr_o   (timer_irq)
     );
-
-    // MISR begin Instantiate misr
-  misr #(
-    .SIGNATURE_WIDTH (32)
-    ) u_misr (
-      .clk_i          (clk_sys), //done
-      .rst_ni         (rst_sys_n), //done
-
-      // Control and status register (CSR) interface
-      .csr_ctrl (csr_ctrl),       
-      .csr_signature (csr_signature),  
-
-      // Bus operation inputs
-      .instr_req (instr_req),  //done    
-      .data_req (host_req),    //done   
-      .host_we (host_we),      //done
-      .instr_addr (instr_addr),   //done    
-      .instr_rdata (instr_rdata),  //done    
-      .host_addr (host_addr),   //done     
-      .host_wdata (host_wdata),    //done    
-      .host_rdata (host_rdata)    //done    
-    );    
-    // misr eng
+    
 endmodule

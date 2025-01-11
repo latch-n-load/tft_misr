@@ -527,11 +527,21 @@ package cve2_pkg;
     
     // misr begin Define MISR CSR Addresses
     CSR_MISRCTRL       = 12'h7C3, // MISR Control Register
-    CSR_MISRSTAT       = 12'h7C4, // MISR Status Register
-    CSR_MISRSIG        = 12'h7C5  // MISR Signature Register (32-bit sign)
+    CSR_MISRSIG        = 12'h7C4,  // MISR Signature Register (32-bit sign)
+    CSR_MISRSTAT       = 12'h7C5 // MISR Status Register
     // misr end
   } csr_num_e;
 
+  // misr being define CSR_MISRCTRL selection:
+  // typedef enum logic [31:0] {     
+  //   SIGN_IF           = 32'h00000003, //32'b0..0011
+  //   SIGN_LD           = 32'h00000005, //32'b0..0101
+  //   SIGN_ST           = 32'h00000009, //32'b0..1001
+  //   SIGN_LDST         = 32'h0000000D, //32'b0..1101
+  //   SIGN_ALL          = 32'h0000000F, //32'b0..1111
+  // } csr_misrctrl_sel;
+  // misr end
+  
   // CSR pmp-related offsets
   parameter logic [11:0] CSR_OFF_PMP_CFG  = 12'h3A0; // pmp_cfg  @ 12'h3a0 - 12'h3a3
   parameter logic [11:0] CSR_OFF_PMP_ADDR = 12'h3B0; // pmp_addr @ 12'h3b0 - 12'h3bf

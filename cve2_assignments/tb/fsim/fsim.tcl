@@ -1,4 +1,5 @@
 set_config -global_max_jobs 1
+set_config -fsim_std_args "-fsim=fault+dictionary"
 
 ## DYNAMIC RUNTIME (create test from testbench compiled as ./simv, call it test1 and execute it)
 create_testcases -name {"test1"} \

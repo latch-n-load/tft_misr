@@ -43,6 +43,7 @@ analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_load_store_unit.sv
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_wb.sv
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_controller.sv          
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_cs_registers.sv  
+analyze -format sverilog -work work ${DESIGN_RTL_DIR}/misr.sv
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_fetch_fifo.sv  
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_multdiv_fast.sv     
 analyze -format sverilog -work work ${DESIGN_RTL_DIR}/cve2_pmp.sv                 

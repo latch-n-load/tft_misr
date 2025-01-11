@@ -101,7 +101,12 @@ module cve2_cs_registers #(
   input  logic                 mem_store_i,                 // store to memory in this cycle
   input  logic                 dside_wait_i,                // core waiting for the dside
   input  logic                 wfi_wait_i,                  // core waiting for interrupt
-  input  logic                 div_wait_i                   // core waiting for divide
+  input  logic                 div_wait_i,                   // core waiting for divide
+
+  // misr begin Ports for MISR CSRs
+  output logic [31:0]          misr_ctrl_csr_o,     
+  input logic [31:0]           misr_sig_csr_i
+  // misr end
 );
 
 import cve2_pkg::*;
@@ -270,6 +275,18 @@ import cve2_pkg::*;
   assign mip.irq_timer    = irq_timer_i;
   assign mip.irq_external = irq_external_i;
   assign mip.irq_fast     = irq_fast_i;
+
+  // misr being Assign signals to misr ports
+  assign misr_ctrl_csr_o    = misr_ctrl_q;
+  assign misr_sig_d         = misr_sig_csr_i ;
+  // misr eng
+
+  // misr being debug
+  // always @(posedge clk_i) begin
+      // $display("CSR:Time:%0t|clk_i:%0h|rst_ni:%0h|csr_addr_i:%0h|misr_ctrl_csr_o:%0h|misr_sig_csr_i:%0h", $time, clk_i, rst_ni, csr_addr_i, misr_ctrl_csr_o, misr_sig_csr_i);
+  // end
+  // //     csr_sign_o:%0h|instr_req_i:%0h|instr_addr_i:%0h |instr_rdata_i:%0h", csr_sign_o, instr_req_i, instr_addr_i, instr_rdata_i);
+  // misr end debug
 
   // read logic
   always_comb begin
@@ -507,7 +524,7 @@ import cve2_pkg::*;
     misr_stat_en = 1'b0;
     misr_stat_d = csr_wdata_int;
     misr_sig_en = 1'b0;
-    misr_sig_d = csr_wdata_int;
+    // misr_sig_d = csr_wdata_int;
     // misr end
 
     exception_pc = pc_id_i;

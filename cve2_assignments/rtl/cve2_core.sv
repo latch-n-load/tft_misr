@@ -272,6 +272,11 @@ module cve2_core import cve2_pkg::*; #(
   // for RVFI
   logic        illegal_insn_id, unused_illegal_insn_id; // ID stage sees an illegal instruction
 
+  // misr begin MISR / CSR interconnection signals 
+  logic [31:0] misr_ctrl_csr;
+  logic [31:0] misr_sig_csr;
+  // misr end
+
   //////////////////////
   // Clock management //
   //////////////////////
@@ -279,6 +284,33 @@ module cve2_core import cve2_pkg::*; #(
   // Before going to sleep, wait for I- and D-side
   // interfaces to finish ongoing operations.
   assign core_busy_o = ctrl_busy | if_busy | lsu_busy;
+
+  // MISR begin Instantiate misr
+  //////////////
+  // MISR     //
+  //////////////
+
+  misr #(
+    .SIGNATURE_WIDTH (32)
+    ) u_misr (
+    .clk_i (clk_i), //done
+    .rst_ni (rst_ni), //done
+
+    // Control and status register (CSR) interface
+    .csr_ctrl_i (misr_ctrl_csr),   
+    .csr_sign_o (misr_sig_csr), 
+
+    // Bus operation inputs
+    .instr_req_i (instr_req_o),  
+    .data_req_i (data_req_o),    
+    .data_we_i (data_we_o),     
+    .instr_addr_i (instr_addr_o),
+    .instr_rdata_i (instr_rdata_i),
+    .data_addr_i (data_addr_o),
+    .data_wdata_i (data_wdata_o),
+    .data_rdata_i (data_rdata_i)  
+  );    
+    // misr eng
 
   //////////////
   // IF stage //
@@ -749,7 +781,12 @@ module cve2_core import cve2_pkg::*; #(
     .mem_store_i                (perf_store),
     .dside_wait_i               (perf_dside_wait),
     .wfi_wait_i                 (perf_wfi_wait),
-    .div_wait_i                 (perf_div_wait)
+    .div_wait_i                 (perf_div_wait),
+
+    // misr begin Ports for MISR CSRs
+    .misr_ctrl_csr_o (misr_ctrl_csr),     
+    .misr_sig_csr_i  (misr_sig_csr)         
+    // misr end
   );
 
   // These assertions are in top-level as instr_valid_id required as the enable term
