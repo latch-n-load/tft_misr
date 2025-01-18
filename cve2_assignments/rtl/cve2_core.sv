@@ -103,7 +103,11 @@ module cve2_core import cve2_pkg::*; #(
 
   // CPU Control Signals
   input  logic                         fetch_enable_i,
-  output logic                         core_busy_o
+  output logic                         core_busy_o,
+
+  // misr Signature port
+  output logic [31:0]                  misr_sig_csr_o
+  // misr end
 );
 
   localparam int unsigned PMP_NUM_CHAN      = 3;
@@ -275,7 +279,15 @@ module cve2_core import cve2_pkg::*; #(
   // misr begin MISR / CSR interconnection signals 
   logic [31:0] misr_ctrl_csr;
   logic [31:0] misr_sig_csr;
+  assign misr_sig_csr_o = misr_sig_csr;
   // misr end
+
+    always @(posedge clk_i) begin
+        $display("time:%0h|instr_addr_o:%0h|instr_req_o:%0h|misr_ctrl_csr:%0h|misr_sig_csr_o:%0h", 
+        $time, instr_addr_o, instr_req_o, misr_ctrl_csr, misr_sig_csr_o);
+        // $display("MISR:Time:%0t|misr_start:%0h|instr_req_i:%0h|data_req_i:%0h|enable:%0h",
+        // $time, misr_start, instr_req_i,data_req_i, enable);
+    end
 
   //////////////////////
   // Clock management //

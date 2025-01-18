@@ -201,8 +201,13 @@ cve2_top #(
   .debug_req_i            ('b0),
   .crash_dump_o           (),
   .fetch_enable_i         ('b1),
-  .core_sleep_o           ()
+  .core_sleep_o           (),
+  .misr_sig_csr_o         ()
 );
+
+initial
+  $monitor ("[$monitor] time=%0t MISR=%0h ", $time, u_top.misr_sig_csr_o );
+
 
   // SRAM block for instruction and data storage
   ram_2p #(

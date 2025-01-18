@@ -21,7 +21,7 @@ main:
     sw sp, 0(t0)
 
     # Enable MISR: Write 0x3/0x5/0x9/0xf to CSR 0x7C3
-    li t1, 0xf
+    li t1, 0x9
     csrw 0x7C3, t1        # Write to CSR 0x7C3 to enable MISR
 
     # Original instructions

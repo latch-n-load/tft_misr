@@ -16,7 +16,7 @@ module strobe;
     
     always @(negedge cve2_system.u_top.u_cve2_core.clk_i) begin
         // int compare; ... compare = $fs_compare(sig1,sig2,sig3);
-        cmp = $fs_compare(`TOPLEVEL);
+        cmp = $fs_compare(`TOPLEVEL.misr_sig_csr_o);
 // If the GM and FM are the same value for all signals, $fs_compare()  returns 0.
 // If the GM is '0' or '1' and the FM is the opposite value for any signal, $fs_compare() returns 1.
 // If the GM is '0' or '1' and the FM is 'x' or 'z' for any signal, $fs_compare()  returns 2.
