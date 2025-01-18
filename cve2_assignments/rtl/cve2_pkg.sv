@@ -527,8 +527,7 @@ package cve2_pkg;
     
     // misr begin Define MISR CSR Addresses
     CSR_MISRCTRL       = 12'h7C3, // MISR Control Register
-    CSR_MISRSIG        = 12'h7C4,  // MISR Signature Register (32-bit sign)
-    CSR_MISRSTAT       = 12'h7C5 // MISR Status Register
+    CSR_MISRSIG        = 12'h7C4  // MISR Signature Register (32-bit sign)
     // misr end
   } csr_num_e;
 

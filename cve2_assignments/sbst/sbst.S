@@ -21,7 +21,7 @@ main:
     sw sp, 0(t0)
 
     # Enable MISR: Write 0x3/0x5/0x9/0xf to CSR 0x7C3
-    li t1, 0x9
+    li t1, 0xf
     csrw 0x7C3, t1        # Write to CSR 0x7C3 to enable MISR
 
     # Original instructions
@@ -56,7 +56,8 @@ main:
     
     # Acquire final MISR signature: Read CSR 0x7C4 into x28 (t3)
     csrw 0x7C3, x0        # Write to CSR 0x7C3 to disable MISR
-    csrr t3, 0x7C4        # Read final signature from CSR 0x7C4
+    csrr x2, 0x7C4        # Read final signature from CSR 0x7C4
+    sw x2, 4(x1)          # Store signature to memory
 
     li t0, 0x00104000     # restore stack pointer
     lw sp, 0(t0)
